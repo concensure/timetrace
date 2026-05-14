@@ -1,0 +1,9 @@
+/target/
+node_modules/
+dist/
+coverage/
+*.log
+storage/*.db
+storage/*.sqlite
+storage/*.sqlite3
+.timetrace/

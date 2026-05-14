@@ -1,0 +1,20 @@
+[package]
+name    = "tt-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "tt"
+path = "src/main.rs"
+
+[dependencies]
+anyhow               = { workspace = true }
+clap                 = { workspace = true }
+serde_json           = { workspace = true }
+tt-core              = { workspace = true }
+tt-registry          = { workspace = true }
+tt-guard             = { workspace = true }
+tt-compiler          = { workspace = true }
+tt-semantic-adapter  = { workspace = true }
+chrono               = { workspace = true }

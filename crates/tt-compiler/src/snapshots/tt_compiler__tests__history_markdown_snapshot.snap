@@ -1,0 +1,12 @@
+---
+source: crates/tt-compiler/src/lib.rs
+assertion_line: 550
+expression: out
+---
+## Capability History
+
+| Event | Type | Verified | Outcome | Summary |
+|---|---|---|---|---|
+| evt_001 | audit_receipt | verified | approved | fix summary |
+
+_Total: 1 event(s). Ranked by truth priority._

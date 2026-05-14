@@ -1,0 +1,17 @@
+---
+source: crates/tt-compiler/src/lib.rs
+assertion_line: 557
+expression: out
+---
+## Capability Comparison: `cap_a`
+
+| Metric | Value |
+|---|---|
+| Total events | 1 |
+| Audit receipts | 1 |
+| Approval rate | 100% (1/1) |
+| Verified events | 1 |
+| Mutations | 0 |
+| Rollbacks | 0 |
+| Evidence quality | high |
+| Confidence | **stable** |
