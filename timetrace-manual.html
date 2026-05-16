@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeTrace • Manual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: #6366f1;
+        }
+        
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: none;
+            padding: 2rem;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+
+        .nav-dot {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-dot.active {
+            background-color: #6366f1;
+            transform: scale(1.3);
+        }
+
+        .section-title {
+            font-size: 3.2rem;
+            line-height: 1.05;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+        }
+
+        .accent {
+            color: #6366f1;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(20px);
+        }
+
+        .metric {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), 
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .metric:hover {
+            transform: translateY(-4px) scale(1.02);
+        }
+
+        .code-block {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            background: #0f172a;
+        }
+
+        .ppt-nav {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+        }
+
+        .highlight {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .stat {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white overflow-hidden">
+    <!-- Header -->
+    <div class="fixed top-0 left-0 right-0 z-50 bg-slate-950/80 backdrop-blur-lg border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-8 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-x-3">
+                <div class="w-9 h-9 bg-indigo-600 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-clock text-white text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-semibold text-2xl tracking-tighter">TimeTrace</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-2 text-sm">
+                <div class="px-4 py-1.5 rounded-3xl bg-slate-900 text-slate-400 text-xs font-medium flex items-center gap-x-2">
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    <span>v1.0 • Phases 1-5 Complete</span>
+                </div>
+                <a href="#slide-11" onclick="goToSlide(11)" 
+                   class="px-5 py-2 text-sm font-semibold bg-white text-slate-950 hover:bg-white/90 transition-all rounded-3xl flex items-center gap-x-2">
+                    <span>Get Started</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide Container -->
+    <div id="slides" class="pt-16">
+        
+        <!-- SLIDE 1: Title -->
+        <div id="slide-1" class="slide active flex-col justify-center items-center text-center bg-gradient-to-br from-slate-950 to-slate-900">
+            <div class="max-w-4xl mx-auto px-6">
+                <div class="inline-flex items-center gap-x-2 px-4 py-1.5 rounded-3xl bg-indigo-950 border border-indigo-900 mb-8">
+                    <i class="fa-solid fa-shield-halved text-indigo-400"></i>
+                    <span class="font-medium text-indigo-300 text-sm">Deterministic Temporal Intelligence</span>
+                </div>
+                
+                <h1 class="section-title text-7xl tracking-tighter mb-4">
+                    TimeTrace
+                </h1>
+                <p class="text-4xl font-light tracking-tight text-slate-300 mb-6">External Temporal Intelligence Layer</p>
+                
+                <div class="max-w-md mx-auto">
+                    <p class="text-xl text-slate-400">For LOCS + Skill Capsule.<br>Make memory safer with evidence, time, and verification gates.</p>
+                </div>
+                
+                <div class="flex justify-center gap-x-3 mt-12">
+                    <button onclick="nextSlide()" 
+                            class="px-9 py-4 bg-indigo-600 hover:bg-indigo-500 transition-all text-lg font-semibold rounded-3xl flex items-center gap-x-3 shadow-xl shadow-indigo-950/50">
+                        <span>Start the journey</span> 
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <a href="https://github.com/Kilo-Org/TimeTrace" target="_blank"
+                       class="px-9 py-4 border border-slate-700 hover:bg-slate-900 transition-all text-lg font-medium rounded-3xl flex items-center gap-x-3">
+                        <i class="fa-brands fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-12 text-xs text-slate-500 flex items-center gap-x-2">
+                <div>30 tests passing • 100% deterministic</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: The Problem -->
+        <div id="slide-2" class="slide flex-col justify-center bg-slate-950">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-indigo-400 text-sm font-semibold tracking-[3px] mb-3">THE PROBLEM</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-10">AI agents keep making<br>the same mistakes.</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="glass p-7 rounded-3xl border border-slate-800">
+                        <div class="text-red-400 mb-4"><i class="fa-solid fa-exclamation-triangle fa-2x"></i></div>
+                        <div class="font-semibold text-xl mb-2">Stale context</div>
+                        <p class="text-slate-400">Agents reuse superseded fixes because nothing tracks what actually worked.</p>
+                    </div>
+                    <div class="glass p-7 rounded-3xl border border-slate-800">
+                        <div class="text-red-400 mb-4"><i class="fa-solid fa-sync fa-2x"></i></div>
+                        <div class="font-semibold text-xl mb-2">Recurring bugs</div>
+                        <p class="text-slate-400">The same bug signatures reappear across sessions with no memory of prior attempts.</p>
+                    </div>
+                    <div class="glass p-7 rounded-3xl border border-slate-800">
+                        <div class="text-red-400 mb-4"><i class="fa-solid fa-skull fa-2x"></i></div>
+                        <div class="font-semibold text-xl mb-2">Unverifiable history</div>
+                        <p class="text-slate-400">Capability mutations and audits have no reliable temporal trail outside fragile atom JSON.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-10 text-center text-sm text-slate-400">
+                    <span class="font-medium">Result:</span> Agents waste tokens, repeat failed patches, and lose trust in their own memory.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Solution & Value -->
+        <div id="slide-3" class="slide flex-col justify-center bg-slate-900">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-emerald-400 text-sm font-semibold tracking-[3px] mb-3">THE SOLUTION</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-8">A deterministic evidence guard.<br>Not more memory — safer memory.</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <div class="glass p-8 rounded-3xl border border-emerald-900/30">
+                            <div class="uppercase text-xs tracking-widest font-semibold text-emerald-400 mb-5">Core Value</div>
+                            <ul class="space-y-5 text-lg">
+                                <li class="flex gap-x-4"><span class="text-emerald-400 mt-1">•</span> <span>Verified fixes only — unverified evidence is explicitly labelled</span></li>
+                                <li class="flex gap-x-4"><span class="text-emerald-400 mt-1">•</span> <span>Stale context automatically excluded</span></li>
+                                <li class="flex gap-x-4"><span class="text-emerald-400 mt-1">•</span> <span>Bug recurrence detected across time</span></li>
+                                <li class="flex gap-x-4"><span class="text-emerald-400 mt-1">•</span> <span>Full audit trail for Skill Capsule governance</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col justify-between">
+                        <div class="glass p-7 rounded-3xl border border-slate-700">
+                            <div class="text-sm text-slate-400">What agents receive</div>
+                            <div class="mt-4 text-5xl font-semibold tracking-tighter">Only truth.</div>
+                            <div class="mt-2 text-slate-400">No noise. No hallucinations about history.</div>
+                        </div>
+                        
+                        <div class="mt-auto pt-4 flex gap-3 text-sm">
+                            <div class="flex-1 px-4 py-3 bg-slate-800 rounded-3xl flex items-center gap-x-3 text-center justify-center">
+                                <div><span class="font-semibold">30</span><br><span class="text-xs text-slate-400">tests pass</span></div>
+                            </div>
+                            <div class="flex-1 px-4 py-3 bg-slate-800 rounded-3xl flex items-center gap-x-3 text-center justify-center">
+                                <div><span class="font-semibold">0</span><br><span class="text-xs text-slate-400">LLM calls</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Design Principles -->
+        <div id="slide-4" class="slide flex-col bg-slate-950">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-indigo-400 text-sm font-semibold tracking-[3px] mb-3">DESIGN PRINCIPLES</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-10">Built for safety, not intelligence.</h2>
+                
+                <div class="space-y-6 max-w-3xl">
+                    <div class="flex gap-x-6 items-start">
+                        <div class="w-8 h-8 flex-shrink-0 mt-1 rounded-2xl bg-indigo-900 flex items-center justify-center text-sm font-bold">1</div>
+                        <div>
+                            <div class="font-semibold text-xl">Truth priority over recency</div>
+                            <div class="text-slate-400 mt-1">verified &gt; unverified • approved &gt; unapproved • evidence-backed &gt; inferred • stable &gt; recent</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-x-6 items-start">
+                        <div class="w-8 h-8 flex-shrink-0 mt-1 rounded-2xl bg-indigo-900 flex items-center justify-center text-sm font-bold">2</div>
+                        <div>
+                            <div class="font-semibold text-xl">Append-only. Never mutate.</div>
+                            <div class="text-slate-400 mt-1">Events are immutable facts. History cannot be rewritten.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-x-6 items-start">
+                        <div class="w-8 h-8 flex-shrink-0 mt-1 rounded-2xl bg-indigo-900 flex items-center justify-center text-sm font-bold">3</div>
+                        <div>
+                            <div class="font-semibold text-xl">Deterministic. Zero LLM judgment.</div>
+                            <div class="text-slate-400 mt-1">All decisions are rule-based, reproducible, and auditable.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-x-6 items-start">
+                        <div class="w-8 h-8 flex-shrink-0 mt-1 rounded-2xl bg-indigo-900 flex items-center justify-center text-sm font-bold">4</div>
+                        <div>
+                            <div class="font-semibold text-xl">Stay small. Keep the shape.</div>
+                            <div class="text-slate-400 mt-1">No general memory system. No agent runtime. Pure evidence guard.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: Best Use Cases -->
+        <div id="slide-5" class="slide flex-col bg-slate-900">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-emerald-400 text-sm font-semibold tracking-[3px] mb-3">BEST USE CASES</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-8">Where TimeTrace shines</h2>
+                
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="glass border border-emerald-900/30 p-6 rounded-3xl">
+                        <div class="font-semibold flex items-center gap-x-3 text-lg mb-3"><i class="fa-solid fa-robot text-emerald-400"></i> <span>AI Coding Agents</span></div>
+                        <p class="text-slate-400">Agents receive only verified, non-stale context packets. Fewer hallucinations. Higher patch success rate.</p>
+                    </div>
+                    <div class="glass border border-emerald-900/30 p-6 rounded-3xl">
+                        <div class="font-semibold flex items-center gap-x-3 text-lg mb-3"><i class="fa-solid fa-capsules text-emerald-400"></i> <span>LOCS + Skill Capsule</span></div>
+                        <p class="text-slate-400">External temporal intelligence layer. Capability audits, mutations, rollbacks, and selection events tracked with truth priority.</p>
+                    </div>
+                    <div class="glass border border-emerald-900/30 p-6 rounded-3xl">
+                        <div class="font-semibold flex items-center gap-x-3 text-lg mb-3"><i class="fa-solid fa-bug text-emerald-400"></i> <span>Bug Recurrence Detection</span></div>
+                        <p class="text-slate-400">Automatically links recurring symptoms to previous fixes and verification status.</p>
+                    </div>
+                    <div class="glass border border-emerald-900/30 p-6 rounded-3xl">
+                        <div class="font-semibold flex items-center gap-x-3 text-lg mb-3"><i class="fa-solid fa-chart-line text-emerald-400"></i> <span>Governance &amp; Audit</span></div>
+                        <p class="text-slate-400">Full history of promotions, demotions, approvals, and rollbacks for every capability.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: Installation -->
+        <div id="slide-6" class="slide flex-col bg-slate-950">
+            <div class="max-w-4xl mx-auto px-8 text-center">
+                <div class="text-indigo-400 text-sm font-semibold tracking-[3px] mb-3">INSTALLATION</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-4">Zero friction.</h2>
+                <p class="text-xl text-slate-400 mb-10">Rust 1.85+ required. Toolchain pinned automatically.</p>
+                
+                <div class="max-w-md mx-auto bg-slate-900 border border-slate-700 rounded-3xl p-1 text-left">
+                    <div class="code-block px-7 py-6 rounded-3xl text-sm">
+                        <div class="flex items-center justify-between mb-3 text-xs text-slate-400">
+                            <div>TERMINAL</div>
+                        </div>
+                        <div class="font-mono text-emerald-400"># Build from source</div>
+                        <div class="font-mono">cargo build --release -p tt-cli</div>
+                        <div class="mt-4 text-xs text-slate-400"># Initialize workspace</div>
+                        <div class="font-mono text-white">./target/release/tt init --workspace .timetrace</div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-xs text-slate-400">The binary is called <span class="font-mono bg-slate-900 px-2 py-px rounded">tt</span></div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: How to Use Effectively -->
+        <div id="slide-7" class="slide flex-col bg-slate-900">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-indigo-400 text-sm font-semibold tracking-[3px] mb-3">HOW TO USE EFFECTIVELY</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-8">Turn evidence into advantage.</h2>
+                
+                <div class="grid md:grid-cols-2 gap-5 text-sm">
+                    <div class="space-y-5">
+                        <div class="flex gap-4"><div class="font-mono w-6 text-indigo-400">01</div> <div><span class="font-semibold">Record early &amp; often</span><br>Every edit, test run, bug, and verification creates stronger future context.</div></div>
+                        <div class="flex gap-4"><div class="font-mono w-6 text-indigo-400">02</div> <div><span class="font-semibold">Use bug signatures consistently</span><br>Normalise recurring issues so TimeTrace can link them across time.</div></div>
+                    </div>
+                    <div class="space-y-5">
+                        <div class="flex gap-4"><div class="font-mono w-6 text-indigo-400">03</div> <div><span class="font-semibold">Always verify fixes</span><br>Only verified fixes get top priority in context packets.</div></div>
+                        <div class="flex gap-4"><div class="font-mono w-6 text-indigo-400">04</div> <div><span class="font-semibold">Run `tt doctor` regularly</span><br>Health check surfaces volatile files and risky areas before they cause trouble.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: How NOT to Use It -->
+        <div id="slide-8" class="slide flex-col bg-slate-950">
+            <div class="max-w-5xl mx-auto px-8">
+                <div class="text-rose-400 text-sm font-semibold tracking-[3px] mb-3">HOW NOT TO USE IT</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-8">Stay within the shape.</h2>
+                
+                <div class="max-w-2xl text-lg text-slate-300">
+                    <div class="mb-8">TimeTrace is deliberately narrow. Do not:</div>
+                    
+                    <div class="space-y-4 text-base">
+                        <div class="flex items-start gap-x-4"><i class="fa-solid fa-times text-rose-400 mt-1"></i> <span>Treat it as a general RAG or long-term memory system</span></div>
+                        <div class="flex items-start gap-x-4"><i class="fa-solid fa-times text-rose-400 mt-1"></i> <span>Expect it to replace Skill Capsule atoms or contracts</span></div>
+                        <div class="flex items-start gap-x-4"><i class="fa-solid fa-times text-rose-400 mt-1"></i> <span>Build autonomous agents or visual timelines on top of it</span></div>
+                        <div class="flex items-start gap-x-4"><i class="fa-solid fa-times text-rose-400 mt-1"></i> <span>Store bulk context or use it for LLM pre-loading</span></div>
+                        <div class="flex items-start gap-x-4"><i class="fa-solid fa-times text-rose-400 mt-1"></i> <span>Depend on it for non-deterministic decisions</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Actual Usage Methods -->
+        <div id="slide-9" class="slide flex-col bg-slate-900">
+            <div class="max-w-6xl mx-auto px-8">
+                <div class="text-emerald-400 text-sm font-semibold tracking-[3px] mb-3">ACTUAL USAGE</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-8">Core commands</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-sm">
+                    <div class="code-block p-5 rounded-3xl text-xs leading-relaxed border border-slate-800">
+                        <div class="font-semibold text-emerald-400 mb-3">Record events</div>
+                        <div class="text-slate-300">tt record edit --files src/main.rs --diff-loc 48<br>
+                        tt record bug --signature STALE_CONTEXT<br>
+                        tt record test --command "cargo test" --status pass<br>
+                        tt verify fix --event evt_000012 --status pass</div>
+                    </div>
+                    
+                    <div class="code-block p-5 rounded-3xl text-xs leading-relaxed border border-slate-800">
+                        <div class="font-semibold text-emerald-400 mb-3">Query &amp; compile</div>
+                        <div class="text-slate-300">tt history --capability-id cap_route_query<br>
+                        tt compile-context --files src/main.rs --format markdown<br>
+                        tt compare --capability-id cap_route_query<br>
+                        tt explain ctx_000044</div>
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-xs text-center text-slate-400">Full list in README. All commands are deterministic and produce stable output.</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Quick Reference -->
+        <div id="slide-10" class="slide flex-col bg-slate-950">
+            <div class="max-w-4xl mx-auto px-8 text-center">
+                <div class="text-indigo-400 text-sm font-semibold tracking-[3px] mb-3">QUICK REFERENCE</div>
+                <h2 class="section-title text-6xl tracking-tighter mb-10">Everything you need in one glance.</h2>
+                
+                <div class="inline-grid grid-cols-2 gap-x-12 text-left text-sm">
+                    <div>
+                        <div class="font-semibold mb-2 text-indigo-300">Record</div>
+                        <div class="text-slate-400 space-y-px">edit • bug • test • audit • mutation • selection • verify</div>
+                    </div>
+                    <div>
+                        <div class="font-semibold mb-2 text-indigo-300">Query</div>
+                        <div class="text-slate-400 space-y-px">history • compare • compile-context • explain • doctor</div>
+                    </div>
+                </div>
+                
+                <div class="mt-12 text-xs px-8 py-3 inline-block rounded-3xl border border-slate-700 text-slate-400">Storage: <span class="font-mono">.timetrace/</span> (append-only JSONL + indexes)</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 11: Call to Action -->
+        <div id="slide-11" class="slide flex-col justify-center bg-gradient-to-br from-indigo-950 to-slate-950">
+            <div class="max-w-lg mx-auto text-center px-6">
+                <div class="text-xs font-semibold tracking-[2px] text-indigo-400 mb-4">READY TO START?</div>
+                
+                <h2 class="text-7xl font-semibold tracking-tighter mb-4">Make every<br>context packet<br>trustworthy.</h2>
+                
+                <div class="mt-10 flex justify-center gap-x-3">
+                    <button onclick="window.open('https://github.com/Kilo-Org/TimeTrace', '_blank')" 
+                            class="px-8 py-4 bg-white text-slate-950 font-semibold rounded-3xl hover:bg-white/90 transition-all flex items-center gap-x-3 text-lg">
+                        <span>Clone the repo</span>
+                    </button>
+                </div>
+                
+                <div class="mt-8 text-xs text-slate-400">30 tests • clean build • ready for production agents</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="ppt-nav flex items-center gap-x-2 bg-slate-900/90 border border-slate-700 backdrop-blur-xl px-2 py-2 rounded-3xl shadow-xl">
+        <button onclick="prevSlide()" class="w-9 h-9 flex items-center justify-center hover:bg-slate-800 rounded-2xl transition-all text-slate-400 hover:text-white">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        
+        <div class="flex gap-x-1 px-2" id="nav-dots">
+            <!-- Populated by JS -->
+        </div>
+        
+        <button onclick="nextSlide()" class="w-9 h-9 flex items-center justify-center hover:bg-slate-800 rounded-2xl transition-all text-slate-400 hover:text-white">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 11;
+
+        function updateNav() {
+            // Update dots
+            const dotsContainer = document.getElementById('nav-dots');
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 1; i <= totalSlides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `nav-dot w-2.5 h-2.5 rounded-full ${i === currentSlide ? 'active bg-indigo-500' : 'bg-slate-700'}`;
+                dot.onclick = () => goToSlide(i);
+                dotsContainer.appendChild(dot);
+            }
+            
+            // Update visibility
+            document.querySelectorAll('.slide').forEach((slide, index) => {
+                slide.classList.toggle('active', (index + 1) === currentSlide);
+            });
+        }
+
+        function goToSlide(slideNumber) {
+            currentSlide = slideNumber;
+            updateNav();
+            document.getElementById('slide-' + slideNumber).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                prevSlide();
+            } else if (e.key === 'Escape') {
+                goToSlide(1);
+            }
+        });
+
+        // Initialize
+        function init() {
+            updateNav();
+            
+            // Show first slide
+            document.getElementById('slide-1').classList.add('active');
+            
+            // Click anywhere on slide to advance (except buttons)
+            document.querySelectorAll('.slide').forEach(slide => {
+                slide.addEventListener('click', function(e) {
+                    if (!e.target.closest('button') && !e.target.closest('a')) {
+                        nextSlide();
+                    }
+                });
+            });
+            
+            // Tailwind script already loaded via CDN
+        }
+        
+        window.onload = init;
+        
+        // Easter egg: press "?" to jump to usage slide
+        document.addEventListener('keypress', function(e) {
+            if (e.key === '?') {
+                goToSlide(9);
+            }
+        });
+    </script>
+</body>
+</html>
